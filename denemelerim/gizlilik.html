@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Denemelerim — Gizlilik Politikası | RB Arge</title>
+  <script>
+    // =========================================================================
+    // TEK SATIRDA İLETİŞİM E-POSTASI GÜNCELLEME ALANI
+    // =========================================================================
+    const CONTACT_EMAIL = "redbloodiletisim@gmail.com";
+
+    document.addEventListener("DOMContentLoaded", function () {
+      document.querySelectorAll("[data-contact-email]").forEach(function (el) {
+        el.textContent = CONTACT_EMAIL;
+        if (el.tagName === "A") {
+          el.setAttribute("href", "mailto:" + CONTACT_EMAIL + "?subject=Denemelerim%20Gizlilik%20Hakk%C4%B1nda");
+        }
+      });
+    });
+  </script>
+  <style>
+    :root {
+      --bg: #0B1120;
+      --surface: #111827;
+      --border: rgba(148, 163, 184, 0.16);
+      --accent: #EA580C;
+      --accent-soft: rgba(234, 88, 12, 0.14);
+      --accent-light: #FF943D;
+      --text: #F8FAFC;
+      --muted: #CBD5E1;
+      --subtle: #94A3B8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 28px 16px 56px;
+    }
+    .corner-sig {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: rgba(148, 163, 184, 0.55);
+      user-select: none;
+      pointer-events: none;
+    }
+    .container {
+      max-width: 720px;
+      margin: 16px auto 0;
+    }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 14px;
+      color: var(--accent-light);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-light);
+      font-weight: 800;
+      font-size: 12.5px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .meta {
+      margin: 0 0 22px;
+      color: var(--subtle);
+      font-size: 13.5px;
+    }
+    h2 {
+      margin: 24px 0 8px;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--accent-light);
+    }
+    p, li {
+      font-size: 14.8px;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+    ul {
+      padding-left: 20px;
+      margin: 0 0 12px;
+    }
+    code {
+      background: rgba(148, 163, 184, 0.14);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+    a {
+      color: var(--accent-light);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+    .nav-links {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 14px;
+    }
+    footer {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--subtle);
+    }
+  </style>
+</head>
+<body>
+  <div class="corner-sig" aria-hidden="true">RedBlood</div>
+
+  <main class="container">
+    <a class="back-link" href="../index.html">← RB Arge Ana Sayfa</a>
+
+    <article class="card">
+      <span class="badge">Denemelerim · RB Arge</span>
+      <h1>Denemelerim — Gizlilik Politikası</h1>
+      <p class="meta">Geliştirici: <strong>RB Arge</strong> · Paket: <code>com.rb.denemelerim</code></p>
+
+      <p>
+        <strong>Denemelerim</strong>, YKS (TYT ve AYT) deneme sınavı netlerini ve eksik konularını takip etmek
+        amacıyla <strong>RB Arge</strong> tarafından geliştirilmiş, <strong>%100 çevrimdışı</strong> ve
+        <strong>reklamsız</strong> bir Android uygulamasıdır. Kişisel verilerinizi toplamıyor, saklamıyor,
+        üçüncü taraflarla paylaşmıyor veya herhangi bir sunucuya aktarmıyoruz.
+      </p>
+
+      <h2>1. Veri Toplama ve Çevrimdışı Mimari</h2>
+      <ul>
+        <li>Uygulama hiçbir kişisel bilgi, analitik, kullanım istatistiği, konum veya cihaz kimliği toplamaz.</li>
+        <li>Uygulamada reklam ağı, izleme SDK'sı, bulut hesabı veya uzaktan sunucu bağlantısı yer almaz.</li>
+        <li>Uygulamanın Android manifest dosyasında <code>INTERNET</code> izni bulunmaz.</li>
+      </ul>
+
+      <h2>2. Cihaz İçi Yerel Depolama</h2>
+      <p>
+        Girdiğiniz isim, hedef bölüm, hedef netler, deneme sonuçları, yanlış konu kayıtları ve tema tercihi yalnızca
+        kendi cihazınızda yerel olarak saklanır. Uygulamayı sildiğinizde veya uygulama verilerini temizlediğinizde
+        tüm veriler cihazınızdan kalıcı olarak kaldırılır.
+      </p>
+
+      <h2>3. Yerel Excel (.xlsx) Yedekleme ve İçe Aktarma</h2>
+      <p>
+        Excel yedekleme ve geri yükleme işlemleri tamamen cihaz içinde yerel olarak gerçekleştirilir. Dışa aktardığınız
+        <code>.xlsx</code> dosyasının kontrolü tamamen size aittir; geliştirici bu dosyalara erişemez.
+      </p>
+
+      <h2>4. Harici Tarayıcı Bağlantıları</h2>
+      <p>
+        Ayarlar ekranındaki <em>Gizlilik Politikası</em>, <em>Görüş ve Öneriler</em> ve <em>RB Arge Web</em>
+        bağlantılarına dokunduğunuzda ilgili sayfa cihazınızın varsayılan internet tarayıcısında açılır. Gönüllü
+        olarak e-posta veya geri bildirim gönderirseniz mesajınız yalnızca destek ve geliştirme amacıyla kullanılır.
+      </p>
+
+      <h2>5. Hedef Kitle (13+ Yaş)</h2>
+      <p>
+        Denemelerim üniversite sınavına (YKS) hazırlanan 13 yaş ve üzeri öğrencilere yönelik bir kişisel çalışma
+        aracıdır ve 13 yaş altı çocukları hedeflemez.
+      </p>
+
+      <h2>6. Resmi Kurumlarla Bağlantı Reddi</h2>
+      <p>
+        Denemelerim bağımsız bir kişisel takip uygulamasıdır; <strong>ÖSYM</strong>, <strong>MEB</strong> veya
+        herhangi bir resmi kamu kurumu ile resmi bir bağlantısı, ortaklığı ya da temsil yetkisi bulunmamaktadır.
+      </p>
+
+      <h2>7. İletişim</h2>
+      <p>
+        Gizlilik politikasıyla ilgili her türlü soru için geliştiriciyle iletişime geçebilirsiniz:<br>
+        E-posta: <a data-contact-email href="mailto:redbloodiletisim@gmail.com">redbloodiletisim@gmail.com</a>
+      </p>
+
+      <nav class="nav-links" aria-label="Sayfa bağlantıları">
+        <a href="../index.html">← RB Arge Vitrin</a>
+        <a href="./gorus.html">Görüş ve Öneriler →</a>
+      </nav>
+    </article>
+
+    <footer>
+      RB Arge · RedBlood · Türkiye
+    </footer>
+  </main>
+</body>
+</html>

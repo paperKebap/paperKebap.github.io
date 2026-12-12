@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Denemelerim — Görüş ve Öneriler | RB Arge</title>
+  <script>
+    // =========================================================================
+    // YÖNLENDİRME VE İLETİŞİM AYARLARI (Tek yerden kolayca değiştirilebilir)
+    // =========================================================================
+    const TARGET_FORM_URL = ""; // Google Forms veya Tally linkini buraya yapıştırın
+    const CONTACT_EMAIL = "redbloodiletisim@gmail.com";
+
+    const trimmedTarget = TARGET_FORM_URL.trim();
+    if (trimmedTarget.length > 0) {
+      window.location.replace(trimmedTarget);
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #0B1120;
+      --surface: #111827;
+      --surface-alt: #0F172A;
+      --border: rgba(148, 163, 184, 0.16);
+      --accent: #EA580C;
+      --accent-soft: rgba(234, 88, 12, 0.14);
+      --accent-light: #FF943D;
+      --text: #F8FAFC;
+      --muted: #CBD5E1;
+      --subtle: #94A3B8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 28px 16px 56px;
+    }
+    .corner-sig {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: rgba(148, 163, 184, 0.55);
+      user-select: none;
+      pointer-events: none;
+    }
+    .container {
+      max-width: 580px;
+      margin: 16px auto 0;
+    }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 14px;
+      color: var(--accent-light);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-light);
+      font-weight: 800;
+      font-size: 12.5px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .email-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-weight: 800;
+      font-size: 15.5px;
+      color: var(--text);
+      margin-bottom: 18px;
+      word-break: break-all;
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 18px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-secondary {
+      background: transparent;
+      color: var(--accent-light);
+      border-color: var(--accent);
+    }
+    .btn-secondary:hover { background: var(--accent-soft); }
+    .status {
+      margin-top: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #4ADE80;
+      min-height: 20px;
+    }
+    .hidden { display: none; }
+    .nav-links {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 14px;
+    }
+    .nav-links a {
+      color: var(--accent-light);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-links a:hover { text-decoration: underline; }
+    footer {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--subtle);
+    }
+  </style>
+</head>
+<body>
+  <div class="corner-sig" aria-hidden="true">RedBlood</div>
+
+  <main class="container">
+    <a class="back-link" href="../index.html">← RB Arge Ana Sayfa</a>
+
+    <section id="redirect-panel" class="card hidden">
+      <span class="badge">Denemelerim · RB Arge</span>
+      <h1>Geri Bildirim Formuna Yönlendiriliyorsunuz...</h1>
+      <p>Sayfa otomatik olarak açılmazsa aşağıdaki butona dokunabilirsiniz.</p>
+      <div class="actions">
+        <a id="manual-redirect-btn" class="btn btn-primary" href="#">Forma Git</a>
+      </div>
+    </section>
+
+    <section id="feedback-panel" class="card">
+      <span class="badge">Denemelerim · RB Arge</span>
+      <h1>Görüş ve Öneriler</h1>
+      <p>
+        <strong>Denemelerim</strong> hakkındaki önerilerinizi, özellik isteklerinizi veya karşılaştığınız
+        hataları doğrudan e-posta ile bize iletebilirsiniz.
+      </p>
+
+      <div id="email-display" class="email-box">redbloodiletisim@gmail.com</div>
+
+      <div class="actions">
+        <a id="mailto-btn" class="btn btn-primary" href="mailto:redbloodiletisim@gmail.com?subject=Denemelerim%20G%C3%B6r%C3%BC%C5%9F%20ve%20%C3%96neri">
+          E-posta ile Gönder
+        </a>
+        <button id="copy-btn" type="button" class="btn btn-secondary">
+          E-posta Adresini Kopyala
+        </button>
+      </div>
+      <div id="copy-status" class="status" role="status" aria-live="polite"></div>
+
+      <nav class="nav-links" aria-label="Sayfa bağlantıları">
+        <a href="../index.html">← RB Arge Vitrin</a>
+        <a href="./gizlilik.html">Gizlilik Politikası →</a>
+      </nav>
+    </section>
+
+    <footer>
+      RB Arge · RedBlood · Türkiye
+    </footer>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const target = TARGET_FORM_URL.trim();
+      const redirectPanel = document.getElementById("redirect-panel");
+      const feedbackPanel = document.getElementById("feedback-panel");
+
+      if (target.length > 0) {
+        feedbackPanel.classList.add("hidden");
+        redirectPanel.classList.remove("hidden");
+        document.getElementById("manual-redirect-btn").setAttribute("href", target);
+        return;
+      }
+
+      document.getElementById("email-display").textContent = CONTACT_EMAIL;
+      document.getElementById("mailto-btn").setAttribute(
+        "href",
+        "mailto:" + CONTACT_EMAIL + "?subject=Denemelerim%20G%C3%B6r%C3%BC%C5%9F%20ve%20%C3%96neri"
+      );
+
+      document.getElementById("copy-btn").addEventListener("click", function () {
+        const statusEl = document.getElementById("copy-status");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(CONTACT_EMAIL).then(function () {
+            statusEl.textContent = "E-posta adresi kopyalandı: " + CONTACT_EMAIL;
+          }).catch(function () {
+            statusEl.textContent = "Adres: " + CONTACT_EMAIL;
+          });
+        } else {
+          const tempInput = document.createElement("input");
+          tempInput.value = CONTACT_EMAIL;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand("copy");
+            statusEl.textContent = "E-posta adresi kopyalandı: " + CONTACT_EMAIL;
+          } catch (e) {
+            statusEl.textContent = "Adres: " + CONTACT_EMAIL;
+          }
+          document.body.removeChild(tempInput);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RB Arge — Dijital Ürün Vitrini</title>
+  <style>
+    :root {
+      --bg: #0B1120;
+      --surface: #111827;
+      --surface-soft: rgba(255, 255, 255, 0.03);
+      --border: rgba(148, 163, 184, 0.16);
+      --accent: #EA580C;
+      --accent-soft: rgba(234, 88, 12, 0.14);
+      --accent-light: #FF943D;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top right, rgba(234, 88, 12, 0.10), transparent 40%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 28px 16px 56px;
+      position: relative;
+    }
+    .corner-sig {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: rgba(148, 163, 184, 0.55);
+      user-select: none;
+      pointer-events: none;
+    }
+    .container {
+      max-width: 720px;
+      margin: 28px auto 0;
+    }
+    header {
+      margin-bottom: 28px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-light);
+      background: var(--accent-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 560px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-light);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .card p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: opacity 0.15s ease, background-color 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover { background: var(--surface-soft); }
+    .placeholder-card {
+      background: var(--surface-soft);
+      border: 1px dashed var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    footer {
+      margin-top: 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+      color: rgba(148, 163, 184, 0.7);
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="corner-sig" aria-hidden="true">RedBlood</div>
+
+  <main class="container">
+    <header>
+      <span class="eyebrow">RB Arge</span>
+      <h1>Sade, hızlı ve çevrimdışı araçlar.</h1>
+      <p class="lead">
+        RB Arge tarafından geliştirilen mobil uygulama ve araçların resmi vitrin, gizlilik ve geri bildirim merkezi.
+      </p>
+    </header>
+
+    <section class="grid" aria-label="Projeler">
+      <article class="card">
+        <div class="card-header">
+          <h2>Denemelerim</h2>
+          <span class="pill">Android · YKS</span>
+        </div>
+        <p>
+          %100 çevrimdışı, reklamsız ve veri toplamayan kişisel YKS (TYT &amp; AYT) deneme net ve eksik konu takip uygulaması.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./denemelerim/gizlilik.html">Gizlilik Politikası</a>
+          <a class="btn btn-ghost" href="./denemelerim/gorus.html">Görüş ve Öneriler</a>
+        </div>
+      </article>
+
+      <div class="placeholder-card">
+        Yakında yeni projeler burada yer alacak...
+      </div>
+    </section>
+
+    <footer>
+      <span>© RB Arge · Türkiye</span>
+      <span>RedBlood</span>
+    </footer>
+  </main>
+</body>
+</html>
