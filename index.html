@@ -6,27 +6,37 @@
   <title>RB Arge — Dijital Ürün Vitrini</title>
   <style>
     :root {
-      --bg: #0B1120;
-      --surface: #111827;
-      --surface-soft: rgba(255, 255, 255, 0.03);
-      --border: rgba(148, 163, 184, 0.16);
-      --accent: #EA580C;
-      --accent-soft: rgba(234, 88, 12, 0.14);
-      --accent-light: #FF943D;
-      --text: #F8FAFC;
-      --muted: #94A3B8;
+      --bg: #121212;
+      --surface: #1B1B1B;
+      --surface-hover: #1E1E1E;
+      --border: #2A2A2A;
+      --accent-dark: #8B0000;
+      --accent: #A4161A;
+      --accent-bright: #BA181B;
+      --accent-soft: rgba(139, 0, 0, 0.26);
+      --accent-border: rgba(186, 24, 27, 0.5);
+      --text: #F1F1F1;
+      --muted: #A3A3A3;
     }
-    * { box-sizing: border-box; }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: radial-gradient(circle at top right, rgba(234, 88, 12, 0.10), transparent 40%), var(--bg);
+      background:
+        radial-gradient(ellipse 65% 40% at top right, rgba(139, 0, 0, 0.16), transparent 60%),
+        var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding: 28px 16px 56px;
+      padding: 42px 16px 56px;
       position: relative;
+      -webkit-font-smoothing: antialiased;
     }
+
     .corner-sig {
       position: fixed;
       top: 14px;
@@ -34,83 +44,172 @@
       font-size: 11.5px;
       font-weight: 700;
       letter-spacing: 0.08em;
-      color: rgba(148, 163, 184, 0.55);
+      color: rgba(163, 163, 163, 0.42);
       user-select: none;
       pointer-events: none;
     }
+
     .container {
       max-width: 720px;
-      margin: 28px auto 0;
+      margin: 14px auto 0;
     }
+
     header {
       margin-bottom: 28px;
     }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
     .eyebrow {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       font-size: 12px;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--accent-light);
+      color: var(--text);
       background: var(--accent-soft);
-      padding: 4px 11px;
+      border: 1px solid var(--accent-border);
+      padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 10px;
     }
+
+    .eyebrow::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-bright);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+
+    .lang-btn.is-active {
+      background: var(--accent);
+      color: var(--text);
+    }
+
+    .lang-btn:focus-visible,
+    .btn:focus-visible {
+      outline: 2px solid var(--accent-bright);
+      outline-offset: 2px;
+    }
+
     h1 {
-      margin: 0 0 8px;
+      margin: 0 0 10px;
       font-size: 30px;
       font-weight: 900;
       letter-spacing: -0.03em;
+      line-height: 1.2;
+      color: var(--text);
     }
+
     .lead {
       margin: 0;
       color: var(--muted);
       font-size: 15px;
-      max-width: 560px;
+      max-width: 580px;
     }
+
     .grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 16px;
+      gap: 14px;
     }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 22px;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
     }
+
+    .card:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent-dark);
+    }
+
+    .card-featured {
+      box-shadow: inset 0 2px 0 0 var(--accent-dark);
+    }
+
     .card-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
     }
+
     .card h2 {
       margin: 0;
       font-size: 20px;
       font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text);
     }
+
     .pill {
       font-size: 11.5px;
       font-weight: 700;
-      color: var(--accent-light);
+      letter-spacing: 0.02em;
+      color: var(--text);
       background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
       padding: 3px 10px;
       border-radius: 999px;
       white-space: nowrap;
     }
+
     .card p {
       margin: 0 0 18px;
       color: var(--muted);
       font-size: 14.5px;
     }
+
     .actions {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
     }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -121,27 +220,55 @@
       font-weight: 700;
       text-decoration: none;
       border: 1px solid transparent;
-      transition: opacity 0.15s ease, background-color 0.15s ease;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
+
     .btn-primary {
       background: var(--accent);
-      color: #FFFFFF;
+      border-color: var(--accent-bright);
+      color: var(--text);
     }
-    .btn-primary:hover { opacity: 0.92; }
+
+    .btn-primary:hover {
+      background: var(--accent-bright);
+    }
+
     .btn-ghost {
-      background: transparent;
+      background: var(--surface-hover);
       color: var(--text);
       border-color: var(--border);
     }
-    .btn-ghost:hover { background: var(--surface-soft); }
-    .placeholder-card {
-      background: var(--surface-soft);
-      border: 1px dashed var(--border);
-      border-radius: 18px;
-      padding: 20px 22px;
-      color: var(--muted);
-      font-size: 14px;
+
+    .btn-ghost:hover {
+      border-color: var(--accent-dark);
+      background: rgba(139, 0, 0, 0.16);
     }
+
+    .card-upcoming {
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-upcoming h2 {
+      font-size: 18px;
+    }
+
+    .status-badge {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
     footer {
       margin-top: 36px;
       display: flex;
@@ -150,9 +277,23 @@
       flex-wrap: wrap;
       gap: 8px;
       font-size: 12.5px;
-      color: rgba(148, 163, 184, 0.7);
+      color: var(--muted);
       border-top: 1px solid var(--border);
       padding-top: 16px;
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 25px;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      .card-upcoming {
+        padding: 16px 18px;
+      }
     }
   </style>
 </head>
@@ -161,31 +302,43 @@
 
   <main class="container">
     <header>
-      <span class="eyebrow">RB Arge</span>
-      <h1>Sade, hızlı ve çevrimdışı araçlar.</h1>
-      <p class="lead">
+      <div class="top-bar">
+        <span class="eyebrow">RB Arge</span>
+        <div class="lang-switch" role="group" aria-label="Dil seçimi / Language">
+          <button type="button" class="lang-btn is-active" data-lang="tr" aria-pressed="true">TR</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+      <h1 data-i18n="heroTitle">Sade, hızlı ve çevrimdışı araçlar.</h1>
+      <p class="lead" data-i18n="heroLead">
         RB Arge tarafından geliştirilen mobil uygulama ve araçların resmi vitrin, gizlilik ve geri bildirim merkezi.
       </p>
     </header>
 
-    <section class="grid" aria-label="Projeler">
-      <article class="card">
+    <section class="grid" id="projects-grid" aria-label="Projeler">
+      <article class="card card-featured">
         <div class="card-header">
           <h2>Denemelerim</h2>
           <span class="pill">Android · YKS</span>
         </div>
-        <p>
+        <p data-i18n="denemelerimDesc">
           %100 çevrimdışı, reklamsız ve veri toplamayan kişisel YKS (TYT &amp; AYT) deneme net ve eksik konu takip uygulaması.
         </p>
         <div class="actions">
-          <a class="btn btn-primary" href="./denemelerim/gizlilik.html">Gizlilik Politikası</a>
-          <a class="btn btn-ghost" href="./denemelerim/gorus.html">Görüş ve Öneriler</a>
+          <a class="btn btn-primary" href="./denemelerim/gizlilik.html" data-i18n="privacyLink">Gizlilik Politikası</a>
+          <a class="btn btn-ghost" href="./denemelerim/gorus.html" data-i18n="feedbackLink">Görüş ve Öneriler</a>
         </div>
       </article>
 
-      <div class="placeholder-card">
-        Yakında yeni projeler burada yer alacak...
-      </div>
+      <article class="card card-upcoming">
+        <h2>Konu Defteri</h2>
+        <span class="status-badge" data-i18n="comingSoon">Çok yakında</span>
+      </article>
+
+      <article class="card card-upcoming">
+        <h2>Çoklu Kronometre</h2>
+        <span class="status-badge" data-i18n="comingSoon">Çok yakında</span>
+      </article>
     </section>
 
     <footer>
@@ -193,5 +346,83 @@
       <span>RedBlood</span>
     </footer>
   </main>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = "rb_arge_lang";
+      var translations = {
+        tr: {
+          pageTitle: "RB Arge — Dijital Ürün Vitrini",
+          projectsAria: "Projeler",
+          heroTitle: "Sade, hızlı ve çevrimdışı araçlar.",
+          heroLead: "RB Arge tarafından geliştirilen mobil uygulama ve araçların resmi vitrin, gizlilik ve geri bildirim merkezi.",
+          denemelerimDesc: "%100 çevrimdışı, reklamsız ve veri toplamayan kişisel YKS (TYT & AYT) deneme net ve eksik konu takip uygulaması.",
+          privacyLink: "Gizlilik Politikası",
+          feedbackLink: "Görüş ve Öneriler",
+          comingSoon: "Çok yakında"
+        },
+        en: {
+          pageTitle: "RB Arge — Digital Product Showcase",
+          projectsAria: "Projects",
+          heroTitle: "Simple, fast, and offline tools.",
+          heroLead: "Official showcase, privacy, and feedback hub for mobile apps and tools built by RB Arge.",
+          denemelerimDesc: "A 100% offline, ad-free, zero-tracking personal YKS (TYT & AYT) practice exam score and missing topic tracker.",
+          privacyLink: "Privacy Policy",
+          feedbackLink: "Feedback & Suggestions",
+          comingSoon: "Coming soon"
+        }
+      };
+
+      var buttons = document.querySelectorAll(".lang-btn");
+      var grid = document.getElementById("projects-grid");
+
+      function getSavedLang() {
+        try {
+          var saved = window.localStorage.getItem(STORAGE_KEY);
+          if (saved === "tr" || saved === "en") return saved;
+        } catch (e) {}
+        return "tr";
+      }
+
+      function saveLang(lang) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, lang);
+        } catch (e) {}
+      }
+
+      function applyLang(lang) {
+        var dict = translations[lang] || translations.tr;
+        document.documentElement.lang = lang;
+        document.title = dict.pageTitle;
+        if (grid) {
+          grid.setAttribute("aria-label", dict.projectsAria);
+        }
+
+        var nodes = document.querySelectorAll("[data-i18n]");
+        for (var i = 0; i < nodes.length; i++) {
+          var key = nodes[i].getAttribute("data-i18n");
+          if (dict[key]) {
+            nodes[i].textContent = dict[key];
+          }
+        }
+
+        for (var j = 0; j < buttons.length; j++) {
+          var active = buttons[j].getAttribute("data-lang") === lang;
+          buttons[j].classList.toggle("is-active", active);
+          buttons[j].setAttribute("aria-pressed", active ? "true" : "false");
+        }
+      }
+
+      for (var k = 0; k < buttons.length; k++) {
+        buttons[k].addEventListener("click", function () {
+          var nextLang = this.getAttribute("data-lang");
+          saveLang(nextLang);
+          applyLang(nextLang);
+        });
+      }
+
+      applyLang(getSavedLang());
+    })();
+  </script>
 </body>
 </html>
